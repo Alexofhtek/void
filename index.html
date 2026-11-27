@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Void 🌌・Official Discord Community</title>
+  <meta name="description" content="Welcome to The Void! A safe, friendly and fun community where everyone is welcome to make friends, chat, play games and have fun." />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-dark: #07070f;
+      --bg-card: rgba(18, 18, 36, 0.72);
+      --bg-card-hover: rgba(28, 28, 54, 0.88);
+      --border-subtle: rgba(139, 92, 246, 0.22);
+      --border-glow: rgba(168, 85, 247, 0.6);
+      --primary: #8b5cf6;
+      --primary-bright: #a855f7;
+      --primary-gradient: linear-gradient(135deg, #7c3aed, #a855f7 50%, #06b6d4);
+      --accent-cyan: #06b6d4;
+      --accent-pink: #ec4899;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --glass-shadow: 0 10px 30px -10px rgba(124, 58, 237, 0.35);
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-pill: 9999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* Cosmic Canvas Background */
+    #stars-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Ambient Nebulas */
+    .nebula {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+      animation: pulse-nebula 14s ease-in-out infinite alternate;
+    }
+
+    .nebula-1 {
+      top: -150px;
+      left: -100px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, #7c3aed 0%, transparent 70%);
+    }
+
+    .nebula-2 {
+      top: 40%;
+      right: -150px;
+      width: 650px;
+      height: 650px;
+      background: radial-gradient(circle, #06b6d4 0%, transparent 70%);
+      animation-delay: -6s;
+    }
+
+    .nebula-3 {
+      bottom: -150px;
+      left: 30%;
+      width: 550px;
+      height: 550px;
+      background: radial-gradient(circle, #ec4899 0%, transparent 70%);
+      animation-delay: -3s;
+    }
+
+    @keyframes pulse-nebula {
+      0% { transform: scale(0.9) translate(0, 0); opacity: 0.3; }
+      100% { transform: scale(1.15) translate(30px, 40px); opacity: 0.45; }
+    }
+
+    /* Main Container */
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation Bar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(10, 10, 22, 0.75);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.15);
+      z-index: 100;
+      transition: all 0.3s ease;
+    }
+
+    .nav-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      background: linear-gradient(135deg, #fff 40%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .nav-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-gradient);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .nav-cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(168, 85, 247, 0.6);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 100px 0 70px;
+      text-align: center;
+      position: relative;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(139, 92, 246, 0.12);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      color: #d8b4fe;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      box-shadow: 0 0 15px rgba(139, 92, 246, 0.2);
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 6vw, 4.4rem);
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 20%, #c084fc 60%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      max-width: 680px;
+      margin: 0 auto 36px;
+      color: var(--text-muted);
+      font-size: 1.18rem;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--primary-gradient);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+      padding: 16px 36px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 0 30px rgba(147, 51, 234, 0.5);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+      transition: 0.5s;
+    }
+
+    .btn-primary:hover::after {
+      left: 100%;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 0 45px rgba(168, 85, 247, 0.7);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #f1f5f9;
+      font-weight: 600;
+      font-size: 1.05rem;
+      text-decoration: none;
+      padding: 16px 28px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateY(-2px);
+    }
+
+    /* Goal Banner Widget */
+    .goal-widget {
+      max-width: 620px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--glass-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .goal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.95rem;
+    }
+
+    .goal-title {
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #e2e8f0;
+    }
+
+    .goal-count {
+      color: var(--accent-cyan);
+      font-weight: 700;
+    }
+
+    .goal-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .goal-bar-fill {
+      height: 100%;
+      width: 68%;
+      background: linear-gradient(90deg, #7c3aed, #06b6d4);
+      border-radius: var(--radius-pill);
+      box-shadow: 0 0 12px rgba(6, 182, 212, 0.8);
+      transition: width 1.2s ease-in-out;
+    }
+
+    .goal-footer {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Sections Shared */
+    section {
+      padding: 80px 0;
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .section-eyebrow {
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      color: var(--accent-cyan);
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.7rem);
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+    }
+
+    /* Perks / What We Offer Grid */
+    .perks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.5), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-glow);
+      background: var(--bg-card-hover);
+      box-shadow: 0 16px 40px -10px rgba(124, 58, 237, 0.35);
+    }
+
+    .glass-card:hover::before {
+      opacity: 1;
+    }
+
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-md);
+      background: rgba(139, 92, 246, 0.15);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 15px rgba(139, 92, 246, 0.25);
+    }
+
+    .card-title {
+      font-size: 1.32rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Rules Grid */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .rule-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      backdrop-filter: blur(10px);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .rule-item:hover {
+      border-color: rgba(168, 85, 247, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .rule-number {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(139, 92, 246, 0.2);
+      color: #c084fc;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(192, 132, 252, 0.3);
+    }
+
+    .rule-text h4 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+      color: #f1f5f9;
+    }
+
+    .rule-text p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* Ranks / Progression Section */
+    .ranks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .rank-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 30px 24px;
+      backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .rank-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px -5px rgba(124, 58, 237, 0.4);
+    }
+
+    .rank-tier-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 16px;
+    }
+
+    .tier-mod {
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+    .tier-admin {
+      background: rgba(168, 85, 247, 0.15);
+      color: #c084fc;
+      border: 1px solid rgba(168, 85, 247, 0.3);
+    }
+    .tier-manager {
+      background: rgba(234, 179, 8, 0.15);
+      color: #facc15;
+      border: 1px solid rgba(234, 179, 8, 0.3);
+    }
+    .tier-coowner {
+      background: rgba(236, 72, 153, 0.15);
+      color: #f472b6;
+      border: 1px solid rgba(236, 72, 153, 0.3);
+    }
+
+    .rank-name {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rank-section {
+      margin-top: 14px;
+    }
+
+    .rank-section-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .rank-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .rank-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.45;
+    }
+
+    .rank-list li svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--accent-cyan);
+    }
+
+    .rank-test-box {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--primary-bright);
+      font-size: 0.82rem;
+      color: #e2e8f0;
+    }
+
+    /* Getting Started / Steps */
+    .steps-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .step-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      text-align: center;
+      position: relative;
+      transition: transform 0.25s;
+    }
+
+    .step-box:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-glow);
+    }
+
+    .step-num {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: var(--primary-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      box-shadow: 0 0 20px rgba(124, 58, 237, 0.5);
+    }
+
+    .step-box h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .step-box p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Final CTA Banner */
+    .cta-banner {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.25), rgba(6, 182, 212, 0.15));
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      border-radius: 28px;
+      padding: 60px 32px;
+      text-align: center;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 20px 50px -10px rgba(124, 58, 237, 0.4);
+      margin-bottom: 60px;
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 16px;
+    }
+
+    .cta-banner p {
+      color: #cbd5e1;
+      font-size: 1.15rem;
+      max-width: 620px;
+      margin: 0 auto 32px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #18182f;
+      border: 1px solid var(--primary-bright);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(139, 92, 246, 0.15);
+      background: rgba(7, 7, 15, 0.9);
+      padding: 40px 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 16px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 60px 0 40px;
+      }
+      .perks-grid, .ranks-grid, .steps-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Nebulas -->
+  <div class="nebula nebula-1"></div>
+  <div class="nebula nebula-2"></div>
+  <div class="nebula nebula-3"></div>
+
+  <!-- Cosmic Particle Background -->
+  <canvas id="stars-canvas"></canvas>
+
+  <div class="page-wrap">
+    
+    <!-- Navigation Bar -->
+    <header class="navbar">
+      <div class="container nav-content">
+        <a href="#" class="brand">
+          <div class="brand-icon">🌌</div>
+          <span class="brand-title">The Void</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#offers">What We Offer</a></li>
+          <li><a href="#rules">Rules</a></li>
+          <li><a href="#ranks">Staff Ranks</a></li>
+          <li><a href="#start">Get Started</a></li>
+        </ul>
+
+        <!-- Top Direct Join Button Requested by Voidette -->
+        <a href="https://discord.gg/exD3WSM3y" target="_blank" rel="noopener noreferrer" class="nav-cta-btn">
+          <i data-lucide="disc"></i>
+          <span>Join Discord Server</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero" id="about">
+        <div class="container">
+          <div class="badge-pill">
+            <span>✨ Welcome to our community!</span>
+          </div>
+
+          <h1 class="hero-title">
+            Come Join <span class="gradient-text">The Void</span><br />
+            & Make Yourself At Home! 🌌
+          </h1>
+
+          <p class="hero-subtitle">
+            A welcoming place where everyone from around the globe can make friends, chat in real-time, play games together, and enjoy regular events & giveaways!
+          </p>
+
+          <div class="hero-actions">
+            <!-- Primary Action Button -->
+            <a href="https://discord.gg/exD3WSM3y" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              <i data-lucide="disc"></i>
+              <span>Join Discord Server</span>
+            </a>
+
+            <!-- Copy Invite Link Button -->
+            <button class="btn-secondary" id="copy-btn" onclick="copyInviteLink()">
+              <i data-lucide="copy"></i>
+              <span>Copy Invite Link</span>
+            </button>
+          </div>
+
+          <!-- Server Member Goal Tracker (OUR GOAL 50) -->
+          <div class="goal-widget">
+            <div class="goal-header">
+              <span class="goal-title">
+                <i data-lucide="target" style="width: 18px; height: 18px; color: var(--accent-cyan);"></i>
+                Community Milestone
+              </span>
+              <span class="goal-count">Goal: 50 Members 🎯</span>
+            </div>
+            <div class="goal-bar-bg">
+              <div class="goal-bar-fill"></div>
+            </div>
+            <div class="goal-footer">
+              <i data-lucide="heart" style="width: 14px; height: 14px; color: #ec4899;"></i>
+              <span>To create a safe, friendly and fun community where everyone feels welcome and included.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- What We Offer Section -->
+      <section id="offers">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Why Join Us</span>
+            <h2 class="section-title">✨ What We Offer</h2>
+            <p class="section-desc">Experience a gaming and social hub crafted with care for every single member.</p>
+          </div>
+
+          <div class="perks-grid">
+            <div class="glass-card">
+              <div class="card-icon">💬</div>
+              <h3 class="card-title">Friendly Conversations</h3>
+              <p class="card-desc">Jump into lively discussions about anything—gaming, music, memes, hobbies, and life. There's always someone active to talk to!</p>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-icon">🎮</div>
+              <h3 class="card-title">Gaming and Fun</h3>
+              <p class="card-desc">Find teammates for your favorite multiplayer games, stream your best moments, or chill in voice chat with friends.</p>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-icon">🎉</div>
+              <h3 class="card-title">Events & Giveaways</h3>
+              <p class="card-desc">Participate in regular community game nights, contests, and exciting giveaways with real rewards for active members.</p>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-icon">🌍</div>
+              <h3 class="card-title">Global Members</h3>
+              <p class="card-desc">Connect with players and friends from all corners of the world, sharing cultures, stories, and unforgettable laughs.</p>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-icon">🫶</div>
+              <h3 class="card-title">Welcoming Community</h3>
+              <p class="card-desc">A wholesome, zero-tolerance for toxicity environment where everyone feels safe, appreciated, and respected.</p>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-icon">🚀</div>
+              <h3 class="card-title">Fair Rank Progression</h3>
+              <p class="card-desc">Work your way up from newcomer to moderator and server leadership through genuine community activity and dedication.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rules Section -->
+      <section id="rules">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Guidelines</span>
+            <h2 class="section-title">📜 Server Rules & Info</h2>
+            <p class="section-desc">To keep our space awesome for everyone, please keep these golden rules in mind.</p>
+          </div>
+
+          <div class="rules-grid">
+            <div class="rule-item">
+              <div class="rule-number">1</div>
+              <div class="rule-text">
+                <h4>Read our rules</h4>
+                <p>Check out our welcome guide upon joining to stay in the loop with server expectations.</p>
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-number">2</div>
+              <div class="rule-text">
+                <h4>Respect everyone</h4>
+                <p>Treat every member with dignity. Bullying, harassment, or hate speech are never tolerated.</p>
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-number">3</div>
+              <div class="rule-text">
+                <h4>Be kind and friendly</h4>
+                <p>Keep a positive vibe, welcome newcomers warmly, and lift each other up.</p>
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-number">4</div>
+              <div class="rule-text">
+                <h4>Keep in the right channels</h4>
+                <p>Post memes, gaming clips, bot commands, and media in their designated channels.</p>
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-number">5</div>
+              <div class="rule-text">
+                <h4>Listen to the staff team</h4>
+                <p>Our moderators and staff work hard to keep the server calm and safe. Follow their instructions.</p>
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-number">6</div>
+              <div class="rule-text">
+                <h4>Have fun & enjoy your stay!</h4>
+                <p>Make new friends, jump into calls, and enjoy being part of The Void!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Staff Progression Section -->
+      <section id="ranks">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Rank System</span>
+            <h2 class="section-title">🚀 How Players Earn Server Ranks</h2>
+            <p class="section-desc">From Staff to Co-Owner: Here is our full progression and trial system.</p>
+          </div>
+
+          <div class="ranks-grid">
+            <!-- Rank 1: Staff / Moderator -->
+            <div class="rank-card">
+              <span class="rank-tier-badge tier-mod">Entry-Level Staff</span>
+              <h3 class="rank-name">🛡️ Staff / Moderator</h3>
+              
+              <div class="rank-section">
+                <span class="rank-section-title">How to earn it:</span>
+                <ul class="rank-list">
+                  <li><i data-lucide="check" style="width: 16px; height: 16px;"></i> Active in chat & VC for at least 2 weeks</li>
+                  <li><i data-lucide="check" style="width: 16px; height: 16px;"></i> Help new players & keep chat positive</li>
+                  <li><i data-lucide="check" style="width: 16px; height: 16px;"></i> Fill out basic application in support</li>
+                </ul>
+              </div>
+
+              <div class="rank-test-box">
+                <strong>The Test:</strong> 1-week Trial Staff role to prove handling minor rule-breaking calmly.
+              </div>
+            </div>
+
+            <!-- Rank 2: Admin -->
+            <div class="rank-card">
+              <span class="rank-tier-badge tier-admin">Mid-Level Staff</span>
+              <h3 class="rank-name">🔨 Admin</h3>
+
+              <div class="rank-section">
+                <span class="rank-section-title">How to earn it:</span>
+                <ul class="rank-list">
+                  <li><i data-lucide="check" style="width: 16px; height: 16px;"></i> 3 to 4 weeks successful Mod service</li>
+                  <li><i data-lucide="check" style="width: 16px; height: 16px;"></i> Zero abuse of power on record</li>
+                  <li><i data-lucide="check" style="width: 16px; height: 16px;"></i> Handle player reports & tickets with maturity</li>
+                </ul>
+              </div>
+
+              <div class="rank-test-box">
+                <strong>The Test:</strong> Supervised temporary admin perms testing timeouts, kicks, and bans.
+              </div>
+            </div>
+
+            <!-- Rank 3: Server Manager -->
+            <div class="rank-card">
+              <span class="rank-tier-badge tier-manager">High-Level Staff</span>
+              <h3 class="rank-name">⚙️ Server Manager</h3>
+
+              <div class="rank-section">
+                <span class="rank-section-title">How to earn it:</span>
+                <ul class="rank-list">
+                  <li><i data-lucide="check" style="width: 16px; height: 16px;"></i> Active, trusted Admin for 2+ months</li>
+                  <li><i data-lucide="check" style="width: 16px; height: 16px;"></i> Manage staff & organize community events</li>
+                  <li><i data-lucide="check" style="width: 16px; height: 16px;"></i> Fix server config & bot issues</li>
+                </ul>
+              </div>
+
+              <div class="rank-test-box">
+                <strong>Appointment:</strong> Selected directly by Owner/Co-Owner for extreme reliability.
+              </div>
+            </div>
+
+            <!-- Rank 4: Co-Owner -->
+            <div class="rank-card">
+              <span class="rank-tier-badge tier-coowner">Server Leadership</span>
+              <h3 class="rank-name">👑 Co-Owner</h3>
+
+              <div class="rank-section">
+                <span class="rank-section-title">How to earn it:</span>
+                <ul class="rank-list">
+                  <li><i data-lucide="check" style="width: 16px; height: 16px;"></i> Rarely given through applications</li>
+                  <li><i data-lucide="check" style="width: 16px; height: 16px;"></i> Earned via absolute long-term trust</li>
+                  <li><i data-lucide="check" style="width: 16px; height: 16px;"></i> Helps fund or build server from scratch</li>
+                </ul>
+              </div>
+
+              <div class="rank-test-box">
+                <strong>Criteria:</strong> Partnering alongside Owner for months and treating the server like your own.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Get Started Steps -->
+      <section id="start">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Quick Steps</span>
+            <h2 class="section-title">🔗 How to Get Started</h2>
+            <p class="section-desc">Join in less than 30 seconds and start chatting right away!</p>
+          </div>
+
+          <div class="steps-container">
+            <div class="step-box">
+              <div class="step-num">1</div>
+              <h3>Join the Server</h3>
+              <p>Click the invite button to join The Void directly on Discord.</p>
+            </div>
+
+            <div class="step-box">
+              <div class="step-num">2</div>
+              <h3>Say Hello 👋</h3>
+              <p>Head to <strong>#general</strong>, introduce yourself, and pick your favorite roles.</p>
+            </div>
+
+            <div class="step-box">
+              <div class="step-num">3</div>
+              <h3>Have Fun 🎮</h3>
+              <p>Hop into voice chat, squad up for games, participate in giveaways, and enjoy!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Call to Action Banner -->
+      <div class="container">
+        <div class="cta-banner">
+          <h2>Ready to Step Into The Void? 🌌</h2>
+          <p>
+            Thank you for being part of our community! We are excited to welcome you. Click below and join us today.
+          </p>
+          <a href="https://discord.gg/exD3WSM3y" target="_blank" rel="noopener noreferrer" class="btn-primary" style="font-size: 1.15rem; padding: 18px 42px;">
+            <i data-lucide="disc"></i>
+            <span>Join Discord Server Now</span>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-links">
+          <a href="#about">About</a>
+          <a href="#offers">What We Offer</a>
+          <a href="#rules">Rules</a>
+          <a href="#ranks">Staff Ranks</a>
+          <a href="https://discord.gg/exD3WSM3y" target="_blank" rel="noopener noreferrer">Discord Invite</a>
+        </div>
+        <p>© 2026 The Void Community・All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <i data-lucide="check-circle" style="color: #4ade80; width: 18px; height: 18px;"></i>
+    <span>Discord Invite link copied to clipboard!</span>
+  </div>
+
+  <!-- Interactive JavaScript: Lucide icons, Starfield Canvas, & Copy Link -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Copy Invite Link to Clipboard
+    const INVITE_URL = "https://discord.gg/exD3WSM3y";
+
+    function copyInviteLink() {
+      navigator.clipboard.writeText(INVITE_URL).then(() => {
+        showToast("Discord Invite link copied to clipboard!");
+      }).catch(err => {
+        // Fallback
+        const input = document.createElement("input");
+        input.value = INVITE_URL;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        document.body.removeChild(input);
+        showToast("Discord Invite link copied to clipboard!");
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.querySelector("span").textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3000);
+    }
+
+    // Cosmic Starfield Canvas Animation
+    const canvas = document.getElementById('stars-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      initStars();
+    });
+
+    const STARS_COUNT = 150;
+    const stars = [];
+
+    function initStars() {
+      stars.length = 0;
+      for (let i = 0; i < STARS_COUNT; i++) {
+        stars.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          size: Math.random() * 1.8 + 0.3,
+          speed: Math.random() * 0.3 + 0.05,
+          alpha: Math.random() * 0.8 + 0.2,
+          pulseSpeed: (Math.random() * 0.02) + 0.005,
+          color: Math.random() > 0.4 ? '#ffffff' : (Math.random() > 0.5 ? '#c084fc' : '#38bdf8')
+        });
+      }
+    }
+
+    initStars();
+
+    function renderStars() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let star of stars) {
+        star.y -= star.speed;
+        if (star.y < 0) {
+          star.y = height;
+          star.x = Math.random() * width;
+        }
+
+        // Twinkle effect
+        star.alpha += star.pulseSpeed;
+        if (star.alpha > 0.95 || star.alpha < 0.2) {
+          star.pulseSpeed = -star.pulseSpeed;
+        }
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+        ctx.fillStyle = star.color;
+        ctx.globalAlpha = Math.max(0, Math.min(1, star.alpha));
+        ctx.shadowBlur = star.size > 1.2 ? 6 : 0;
+        ctx.shadowColor = star.color;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(renderStars);
+    }
+
+    renderStars();
+  </script>
+</body>
+</html>
